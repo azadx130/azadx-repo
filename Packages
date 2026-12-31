@@ -1,0 +1,22 @@
+Package: com.azadx.motion
+Name: AZADX Motion
+Version: 2.0.0~beta1
+Architecture: iphoneos-arm64
+Section: Tweaks
+Priority: optional
+Maintainer: AZADX
+Author: Azad
+Depends: firmware (>= 15.0), ellekit, preferenceloader
+Suggests: jp.dcsyhi.zetsu (>= 1.6.6)
+Description: Home Screen transitions and an optional Zetsu group launcher.
+ Choose ten swipe styles or cycle through them. Set up to four application
+ windows via the separate Zetsu tweak. Includes unlock, zoom, banner and
+ Control Center effects. Configure in Settings after respringing.
+Installed-Size: 544
+Filename: AZADX-Motion-2.0-beta1-rootless.deb
+Size: 89368
+MD5sum: 259d743620843bb60266a9f7ae782895
+SHA1: f83174588e0d79fd37c6d6cbe0111a829fc2e0d0
+SHA256: e9fea7eb62236a0fa5bf29255a9638293292819b4b09dd8039080e59c3c364e7
+SHA512: 1d6ee5f555b64bbb2cb2a78098cb6882fdf69b5dc9b8fe0dc57929d4f5052a815cc555c241fbbd5c2ad3c4f5d8d0988f92229fd179e50e8e56915b1e6285606b
+

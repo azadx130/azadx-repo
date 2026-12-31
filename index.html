@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>AZADX Motion · Rootless iPhone tweak by Azad</title>
+<meta name="description" content="Try ten Home Screen swipe styles. Add AZADX Motion to Sileo or Zebra on a rootless jailbroken iPhone. Includes an optional Zetsu window launcher.">
+<link rel="icon" href="./CydiaIcon@3x.png">
+<link rel="apple-touch-icon" href="./CydiaIcon@3x.png">
+<style>
+:root{color-scheme:dark;--white:#f6f8fe;--low:#a5b3c8;--cyan:#68e4fd;--line:#c1dbff25;--base:#080b12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--white);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{background:radial-gradient(ellipse 45% 560px at 77% 320px,#1534536e,transparent),radial-gradient(ellipse 44% 460px at 68% 479px,#29195f4d,transparent);overflow:hidden}
+section,header,footer{width:min(1070px,89vw);margin:auto}
+header,footer,.brand,.direct,.button,.actions,.copy,.overline,.controls,.sourceBox,.bottom{display:flex;align-items:center}
+a{color:var(--cyan);text-underline-offset:4px}
+header,footer,.bottom{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line);position:relative;z-index:1}
+.brand{gap:11px;font-size:18px;font-weight:780;letter-spacing:.075em}
+.brand span{font-size:15px;letter-spacing:0;font-weight:500;color:#a2afc0;padding-left:13px;border-left:1px solid var(--line)}
+.brand img{width:36px;border-radius:10px}
+.direct{color:#d4ddeb;font-size:14px;font-weight:600;gap:8px;text-decoration:none}
+button,select,.button{font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,select{color:inherit;border:0;background:none}
+a:hover{text-decoration:underline}button:hover,select:hover,.button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #66e6ff;outline-offset:4px}
+svg{flex-shrink:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;min-height:670px;padding:54px 0 64px;gap:7%}
+.copy{align-items:flex-start;flex-direction:column;position:relative;z-index:1;min-width:0}
+.overline{gap:11px;font-size:14px;color:var(--cyan);font-weight:620;letter-spacing:.02em}
+.overline::before{content:'';width:23px;height:2px;background:var(--cyan)}
+.overline span{color:var(--low);font-weight:480}
+h1,h2,h3,p{margin:0}
+h1{margin:17px 0 21px;font-size:clamp(48px,5.6vw,75px);font-weight:740;line-height:1.07;letter-spacing:-.065em}
+h1 em{margin-left:.045em;background:linear-gradient(110deg,#81effb 5%,#5bacff 52%,#b59dff);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.copy>p{font-size:clamp(18px,1.5vw,21px);line-height:1.48;color:#becbdd;max-width:476px;text-wrap:pretty}
+.actions{width:100%;gap:12px;margin-top:32px}
+.button{flex:1;padding:0 8px;min-height:54px;justify-content:center;gap:10px;border:1px solid #c2ddff42;border-radius:14px;letter-spacing:-.015em;text-decoration:none;background:#181e2c;color:var(--white);transition:transform .18s}
+.button.primary{background:linear-gradient(110deg,#7cedff,#5ecbff);color:#04131d;border-color:#7ceaff;box-shadow:0 7px 28px #0c8bae19}
+.button:hover{text-decoration:none;transform:translateY(-2px)}
+.sourceBox{width:100%;margin:12px 0 19px;padding:0 6px 0 15px;border-radius:12px;border:1px solid var(--line);background:#070b1480;gap:5px}
+.sourceBox input{flex:1;min-width:0;width:0;font:14px/1.4 ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:-.02em;background:transparent;border:0;color:#c1cde1;padding:10px 0;border-radius:2px;text-overflow:ellipsis}
+#copy{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 9px;color:var(--cyan);font-size:14px}
+#feedback:empty{display:none}#feedback{font-size:14px;color:var(--cyan);margin:-8px 0 14px}
+.require{color:var(--low);line-height:1.6;font-size:15px}
+.require a{color:#dce9fc}
+[hidden]{display:none!important}
+.visual{position:relative;isolation:isolate;display:flex;align-items:center;flex-direction:column;margin:0}
+.halo{position:absolute;display:block;pointer-events:none;z-index:-1;width:235%;height:140%;top:-17%;left:-67%;mask-image:linear-gradient(to right,transparent 1%,black 40%,black 80%,transparent);-webkit-mask-image:linear-gradient(to right,transparent 1%,black 40%,black 80%,transparent)}
+.phone{width:clamp(213px,20.5vw,247px);padding:6px;border-radius:14% / 6.7%;background:#020308;border:2px solid #8796ac;box-shadow:0 0 0 1px #0a1426,0 0 0 2px #647082,0 20px 64px #000c,0 0 70px #3763ff36,inset 0 0 0 2px #101115}
+.screen{width:100%;aspect-ratio:414/896;position:relative;overflow:hidden;border-radius:11% / 5%;background:#08101e url(./device.webp) center/100% 100% no-repeat;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;isolation:isolate}
+.stage{position:absolute;inset:5% 0 20%;overflow:hidden;pointer-events:none}
+.sheet{position:absolute;left:0;width:100%;height:133.3333%;top:-6.66667%;transform-origin:50% 45%;backface-visibility:hidden;will-change:transform}
+.sheet:nth-child(2){transform:translateX(100%)}
+.dots{display:flex;justify-content:center;align-items:center;gap:3px;height:2.6%;width:11%;position:absolute;left:44.5%;top:80.5%;background:#ffffff22;border-radius:40px}
+.dots i{height:30%;aspect-ratio:1/1;background:white;border-radius:50%}
+.controls{gap:5px;height:46px;margin:22px 0 5px;background:#0d1423e6;border:1px solid var(--line);border-radius:26px;padding:0 3px}
+.controls button{display:grid;place-content:center;height:44px;width:44px;color:#cbd9e9;border-radius:50%}
+.controls button:hover{color:var(--cyan)}
+.controls select{font-size:16px;min-height:44px;background:transparent;color:#f8fbff;border:none;text-align-last:center;text-align:center;appearance:none;-webkit-appearance:none;width:137px;padding:0 15px 0 0;border-radius:18px}
+.controls select option{color:white;background:#101928}
+.selectWrap{position:relative;display:flex}
+.selectWrap svg{position:absolute;right:5px;top:16px;pointer-events:none;color:#adbbcd}
+.controls #replay{color:var(--cyan);position:relative}
+.controls #replay:before{position:absolute;content:'';left:0;top:12px;height:20px;width:1px;background:var(--line)}
+figcaption{font-size:14px;letter-spacing:.01em;color:var(--low);text-align:center}
+.info{border-top:1px solid var(--line);padding:52px 0 58px}
+h2{font-size:clamp(30px,3.1vw,42px);font-weight:650;letter-spacing:-.048em;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:35px}
+h3{font-size:20px;line-height:1.3;font-weight:650;letter-spacing:-.025em;margin:14px 0 9px}
+.grid svg{color:var(--cyan);display:block}
+.grid article:nth-child(2) svg{color:#80a4ff}
+.grid article:last-child svg{color:#b99afb}
+article p,.faq p{color:#b2bed0}
+.faq{padding-bottom:45px}
+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;list-style:none;padding:21px 0;cursor:pointer;font-size:18px;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:24px;font-weight:300;color:#b4c8e2;line-height:1}details[open] summary::after{content:'−'}
+.faq p{max-width:820px;margin-bottom:18px}.faq strong{color:#ebf1fb;font-weight:550}
+code{display:block;overflow-wrap:anywhere;margin:7px 0 24px;color:var(--low);font:14px/1.5 ui-monospace,monospace}
+#post{display:block;width:100%;max-width:800px;font:inherit;line-height:1.55;color:#d4e3f8;border:1px solid var(--line);background:#0d1420;border-radius:14px;resize:vertical;padding:16px}
+#copyPost{padding:0 20px;margin:14px 0;min-height:44px}
+#postStatus{color:var(--cyan);font-size:14px}
+footer{font-size:14px;padding:22px 0 max(28px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--low)}
+footer a{color:#d6e0f3}
+@media(max-width:930px) and (min-width:761px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4%}.button{gap:6px;font-size:15px}.controls{gap:1px}.controls select{width:116px}}
+@media(max-width:760px){
+main{background:radial-gradient(ellipse 95% 480px at 55% 730px,#142458aa,transparent)}
+section,header,footer{width:min(90vw,520px)}
+header{height:68px}.brand{font-size:16px;gap:8px}.brand img{width:30px;height:30px}.brand span{font-size:14px;padding-left:9px}
+.hero{display:flex;flex-direction:column;gap:44px;min-height:0;padding:40px 0}
+.copy{align-items:stretch;width:100%}
+h1{font-size:clamp(36px,12.1vw,65px);margin:12px 0 16px}
+.copy>p{font-size:18px;line-height:1.45}
+.actions{margin-top:24px;gap:9px}.button{min-height:51px;gap:6px;padding:0 5px;font-size:16px}
+.require{font-size:14px}.sourceBox{margin-bottom:15px;padding-left:12px}
+.visual{width:100%}.phone{width:218px}.halo{width:210%;left:-55%}
+.grid{grid-template-columns:1fr;gap:32px;margin-top:26px}.info{padding:36px 0 40px}
+h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19px 0}
+}
+@media(max-width:365px){.button{font-size:14px}.button svg{width:16px}.brand span{display:none}.direct{font-size:14px}.actions{gap:7px}.copy>p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.button{transition:none}.button:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img width="36" height="36" src="./CydiaIcon@3x.png" alt="">AZADX <span>Repo</span></div>
+<a class="direct" download href="./AZADX-Motion-2.0-beta1-rootless.deb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .deb</a>
+</header>
+<section class="hero" aria-label="Install AZADX Motion">
+<div class="copy">
+<div class="overline">2.0 beta 1 <span>·</span> <span>Rootless jailbreak</span></div>
+<h1>AZADX <em>Motion</em></h1>
+<p>Turn your Home Screen like a cube, flip through pages, or try a new effect with every swipe.</p>
+<div class="actions" id="links" hidden>
+<a id="sileo" class="button primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 10h13M10 3.5v13"/></svg>Add to Sileo</a>
+<a id="zebra" class="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 10h13M10 3.5v13"/></svg>Add to Zebra</a>
+</div>
+<div class="sourceBox" id="bar" hidden><input id="url" aria-label="Repository URL" readonly><button id="copy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M4 13H3.5A1.5 1.5 0 0 1 2 11.5v-8A1.5 1.5 0 0 1 3.5 2h8A1.5 1.5 0 0 1 13 3.5V4"/></svg><span>Copy</span></button></div>
+<div id="feedback" role="status" aria-live="polite"></div>
+<p id="local" style="margin:20px 0;font-size:16px">Open the published page in Safari to add this source.</p>
+<div class="require">Built for rootless Dopamine. Requires ElleKit and PreferenceLoader. <a href="#setup">How to install</a></div>
+</div>
+<figure class="visual">
+<svg class="halo" viewBox="0 0 900 660" fill="none" aria-hidden="true" preserveAspectRatio="none">
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1be5ff" stop-opacity="0"/><stop offset=".32" stop-color="#26d6ff"/><stop offset=".66" stop-color="#5f8aff"/><stop offset="1" stop-color="#b890ff" stop-opacity="0"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+<path id="line" d="M-20 390C140 260 228 462 428 351S614 92 920 151"/>
+<path id="low" d="M-20 475C212 559 241 296 486 357S760 546 931 372"/>
+</defs>
+<g stroke="url(#a)"><g filter="url(#glow)" opacity=".45" stroke-width="7"><use href="#line"/><use href="#low"/></g><use href="#line" opacity=".7"/><use href="#low" opacity=".6"/><g id="traces" stroke-width=".6"></g></g></svg>
+<div class="phone">
+<div class="screen" id="screen" aria-label="Home Screen animation demo. Select a style below, then swipe or tap the preview." role="img">
+<div class="stage"><img class="sheet" alt="" src="./first.webp" draggable="false"><img class="sheet" alt="" src="./second.webp" draggable="false"></div>
+<div class="dots"><i></i><i></i></div>
+</div></div>
+<div class="controls">
+<button id="prev" aria-label="Previous effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+<div class="selectWrap"><select id="effect" aria-label="Preview swipe style"><option>Cube</option><option>Inside Cube</option><option>Carousel</option><option>Cover Flow</option><option>Fan</option><option>Barrel Roll</option><option>Wave</option><option>Helix</option><option>Tunnel</option><option>Flip</option></select><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 5 5 5 5-5"/></svg></div>
+<button id="next" aria-label="Next effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+<button id="replay" aria-label="Replay effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a8.1 8.1 0 1 1 .8 6M4 4v6h6"/></svg></button>
+</div>
+<figcaption>Interactive preview · Swipe or tap the phone</figcaption>
+</figure>
+</section>
+<section class="info">
+<h2>What moves</h2>
+<div class="grid">
+<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m14 2 11 6v12l-11 6-11-6V8zM3 8l11 6 11-6M14 14v12M8 5l12 6"/></svg><h3>Ten swipe styles</h3>
+<p>Choose Cube, Inside Cube, Carousel, Cover Flow, Fan, Barrel Roll, Wave, Helix, Tunnel or Flip. Turn on Cycle on swipe to rotate through all ten.</p></article>
+<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15h5l4-12 5 22 4-14 2 4h4"/></svg><h3>Four system effects</h3>
+<p>Icons ripple into place after unlock. App transitions get a spring zoom, banners bounce and Control Center tiles cascade. Tune speed, bounce and intensity.</p></article>
+<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"/><rect x="16" y="3" width="9" height="9" rx="2"/><rect x="3" y="16" width="9" height="9" rx="2"/><rect x="16" y="16" width="9" height="9" rx="2"/></svg><h3>Window groups</h3>
+<p>Tap the grid above the dock to ask <a href="https://chariz.com/get/zetsu">Zetsu</a> to open up to four apps. This optional launcher needs Zetsu 1.6.6+ in Window mode. Actual window count varies.</p></article>
+</div>
+</section>
+<section class="faq" aria-label="Setup and package details">
+<details id="setup" open><summary>How do I install it?</summary><p>Open this page on your jailbroken iPhone. Tap <strong>Add to Sileo</strong> or <strong>Add to Zebra</strong> and confirm the source. You can also copy the URL into Sources. Refresh, search for <strong>AZADX Motion</strong>, review the dependencies, install and respring.</p><p>Go to <strong>Settings → AZADX Motion</strong>. Turn on <strong>Effects</strong> and <strong>Home Screen</strong>, then pick a <strong>Swipe style</strong>. Try it between two regular Home Screen pages. Reduce Motion pauses the effects.</p></details>
+<details><summary>How do I open a group of apps?</summary><p>Install <a href="https://chariz.com/get/zetsu">Zetsu</a> separately and try one app in Window mode first. In <strong>Settings → AZADX Motion → Window group</strong>, enable <strong>Home Screen launcher</strong> and choose installed apps. Tap the four squares above the dock to open one app or the group.</p><p>The default group is Safari, Notes and Calculator. You can assign a fourth slot. Zetsu, iOS and each app determine which windows can stay open together. Animations work independently of the launcher.</p></details>
+<details><summary>What should I know about the beta?</summary><p>The package targets a rootless jailbreak with iOS 15 or later, ElleKit and PreferenceLoader. The minimum version is a package requirement. Device compatibility and behavior on individual iOS releases remain unverified. This preview illustrates the effects in a browser.</p><p>Enable one effect at a time. To stop everything, switch off both <strong>Effects</strong> and <strong>Home Screen launcher</strong>. To uninstall, remove the package in your package manager and respring.</p></details>
+<details><summary>Package details and checksum</summary><p>com.azadx.motion · 2.0.0~beta1 · iphoneos-arm64<br>89,368 bytes · Repository metadata has no OpenPGP signature.</p><strong>Package SHA-256</strong><code>e9fea7eb62236a0fa5bf29255a9638293292819b4b09dd8039080e59c3c364e7</code></details>
+<details id="share" hidden><summary>Share this release</summary><textarea readonly id="post" rows="10" aria-label="Release post"></textarea><button class="button" id="copyPost">Copy release post</button><p id="postStatus" role="status"></p></details>
+</section>
+<footer><span>AZADX Motion by Azad</span><a href="./Packages">Package index</a></footer>
+</main>
+<script src="./motion.js"></script>
+</body>
+</html>
