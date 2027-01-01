@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
-<title>AZADX Motion · Rootless iPhone tweak by Azad</title>
-<meta name="description" content="Try ten Home Screen swipe styles. Add AZADX Motion to Sileo or Zebra on a rootless jailbroken iPhone. Includes an optional Zetsu window launcher.">
+<title>AZADX Motion 2.1 · Snake and 10 more swipe styles</title>
+<meta name="description" content="Try Snake and ten more Home Screen swipe styles. Add AZADX Motion to Sileo or Zebra on a rootless jailbroken iPhone. Includes an optional Zetsu window launcher.">
 <link rel="icon" href="./CydiaIcon@3x.png">
 <link rel="apple-touch-icon" href="./CydiaIcon@3x.png">
 <style>
@@ -52,7 +52,7 @@ h1 em{margin-left:.045em;background:linear-gradient(110deg,#81effb 5%,#5bacff 52
 .phone{width:clamp(213px,20.5vw,247px);padding:6px;border-radius:14% / 6.7%;background:#020308;border:2px solid #8796ac;box-shadow:0 0 0 1px #0a1426,0 0 0 2px #647082,0 20px 64px #000c,0 0 70px #3763ff36,inset 0 0 0 2px #101115}
 .screen{width:100%;aspect-ratio:414/896;position:relative;overflow:hidden;border-radius:11% / 5%;background:#08101e url(./device.webp) center/100% 100% no-repeat;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;isolation:isolate}
 .stage{position:absolute;inset:5% 0 20%;overflow:hidden;pointer-events:none}
-.sheet{position:absolute;left:0;width:100%;height:133.3333%;top:-6.66667%;transform-origin:50% 45%;backface-visibility:hidden;will-change:transform}
+.sheet,#trail{position:absolute;left:0;width:100%;height:133.3333%;top:-6.66667%;transform-origin:50% 45%;backface-visibility:hidden;will-change:transform}
 .sheet:nth-child(2){transform:translateX(100%)}
 .dots{display:flex;justify-content:center;align-items:center;gap:3px;height:2.6%;width:11%;position:absolute;left:44.5%;top:80.5%;background:#ffffff22;border-radius:40px}
 .dots i{height:30%;aspect-ratio:1/1;background:white;border-radius:50%}
@@ -109,13 +109,13 @@ h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19p
 <main>
 <header>
 <div class="brand"><img width="36" height="36" src="./CydiaIcon@3x.png" alt="">AZADX <span>Repo</span></div>
-<a class="direct" download href="./AZADX-Motion-2.0-beta1-rootless.deb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .deb</a>
+<a class="direct" download href="./AZADX-Motion-2.1-beta1-rootless.deb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .deb</a>
 </header>
 <section class="hero" aria-label="Install AZADX Motion">
 <div class="copy">
-<div class="overline">2.0 beta 1 <span>·</span> <span>Rootless jailbreak</span></div>
+<div class="overline">2.1 beta 1 <span>·</span> <span>Rootless jailbreak</span></div>
 <h1>AZADX <em>Motion</em></h1>
-<p>Turn your Home Screen like a cube, flip through pages, or try a new effect with every swipe.</p>
+<p>Try Snake. Icons wind across your Home Screen row by row. Reverse your swipe and they retrace their steps.</p>
 <div class="actions" id="links" hidden>
 <a id="sileo" class="button primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 10h13M10 3.5v13"/></svg>Add to Sileo</a>
 <a id="zebra" class="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 10h13M10 3.5v13"/></svg>Add to Zebra</a>
@@ -136,12 +136,12 @@ h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19p
 <g stroke="url(#a)"><g filter="url(#glow)" opacity=".45" stroke-width="7"><use href="#line"/><use href="#low"/></g><use href="#line" opacity=".7"/><use href="#low" opacity=".6"/><g id="traces" stroke-width=".6"></g></g></svg>
 <div class="phone">
 <div class="screen" id="screen" aria-label="Home Screen animation demo. Select a style below, then swipe or tap the preview." role="img">
-<div class="stage"><img class="sheet" alt="" src="./first.webp" draggable="false"><img class="sheet" alt="" src="./second.webp" draggable="false"></div>
+<div class="stage"><img class="sheet" alt="" src="./first.webp" draggable="false"><img class="sheet" alt="" src="./second.webp" draggable="false"><canvas id="trail" width="828" height="1792" hidden></canvas></div>
 <div class="dots"><i></i><i></i></div>
 </div></div>
 <div class="controls">
 <button id="prev" aria-label="Previous effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-<div class="selectWrap"><select id="effect" aria-label="Preview swipe style"><option>Cube</option><option>Inside Cube</option><option>Carousel</option><option>Cover Flow</option><option>Fan</option><option>Barrel Roll</option><option>Wave</option><option>Helix</option><option>Tunnel</option><option>Flip</option></select><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 5 5 5 5-5"/></svg></div>
+<div class="selectWrap"><select id="effect" aria-label="Preview swipe style"><option selected>Snake</option><option>Cube</option><option>Inside Cube</option><option>Carousel</option><option>Cover Flow</option><option>Fan</option><option>Barrel Roll</option><option>Wave</option><option>Helix</option><option>Tunnel</option><option>Flip</option></select><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 5 5 5 5-5"/></svg></div>
 <button id="next" aria-label="Next effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
 <button id="replay" aria-label="Replay effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a8.1 8.1 0 1 1 .8 6M4 4v6h6"/></svg></button>
 </div>
@@ -151,8 +151,8 @@ h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19p
 <section class="info">
 <h2>What moves</h2>
 <div class="grid">
-<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m14 2 11 6v12l-11 6-11-6V8zM3 8l11 6 11-6M14 14v12M8 5l12 6"/></svg><h3>Ten swipe styles</h3>
-<p>Choose Cube, Inside Cube, Carousel, Cover Flow, Fan, Barrel Roll, Wave, Helix, Tunnel or Flip. Turn on Cycle on swipe to rotate through all ten.</p></article>
+<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m14 2 11 6v12l-11 6-11-6V8zM3 8l11 6 11-6M14 14v12M8 5l12 6"/></svg><h3>11 swipe styles</h3>
+<p>Choose Snake, Cube, Inside Cube, Carousel, Cover Flow, Fan, Barrel Roll, Wave, Helix, Tunnel or Flip. Turn on Cycle on swipe to rotate through all eleven.</p></article>
 <article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15h5l4-12 5 22 4-14 2 4h4"/></svg><h3>Four system effects</h3>
 <p>Icons ripple into place after unlock. App transitions get a spring zoom, banners bounce and Control Center tiles cascade. Tune speed, bounce and intensity.</p></article>
 <article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"/><rect x="16" y="3" width="9" height="9" rx="2"/><rect x="3" y="16" width="9" height="9" rx="2"/><rect x="16" y="16" width="9" height="9" rx="2"/></svg><h3>Window groups</h3>
@@ -160,14 +160,15 @@ h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19p
 </div>
 </section>
 <section class="faq" aria-label="Setup and package details">
-<details id="setup" open><summary>How do I install it?</summary><p>Open this page on your jailbroken iPhone. Tap <strong>Add to Sileo</strong> or <strong>Add to Zebra</strong> and confirm the source. You can also copy the URL into Sources. Refresh, search for <strong>AZADX Motion</strong>, review the dependencies, install and respring.</p><p>Go to <strong>Settings → AZADX Motion</strong>. Turn on <strong>Effects</strong> and <strong>Home Screen</strong>, then pick a <strong>Swipe style</strong>. Try it between two regular Home Screen pages. Reduce Motion pauses the effects.</p></details>
+<details id="setup" open><summary>How do I get Snake?</summary><p>Tap <strong>Add to Sileo</strong> or <strong>Add to Zebra</strong> and confirm the source. If you already have the source, just refresh it. Search for <strong>AZADX Motion</strong>, review the dependencies, install or upgrade to <strong>2.1 beta 1</strong> and respring. If you installed the 2.1 beta 1 test build, you already have this version.</p><p>Open <strong>AZADX Motion</strong> in Settings and tap <strong>Preview Snake</strong> to try the sample grid. For your Home Screen, enable <strong>Effects</strong> and <strong>Home Screen</strong>, then select <strong>Swipe style → Snake</strong>. Try swiping between two pages of app icons. Reduce Motion pauses live effects.</p></details>
+<details><summary>What if the respring button does nothing?</summary><p>This issue was reported during beta testing. Check that installation finished without errors and that your jailbreak is active. Save any open work before restarting SpringBoard from your jailbreak app if that option is available.</p><p>In AZADX Motion settings, look for <strong>Loaded in SpringBoard</strong>. The sample grid can work even when the Home Screen effect hasn’t loaded.</p></details>
 <details><summary>How do I open a group of apps?</summary><p>Install <a href="https://chariz.com/get/zetsu">Zetsu</a> separately and try one app in Window mode first. In <strong>Settings → AZADX Motion → Window group</strong>, enable <strong>Home Screen launcher</strong> and choose installed apps. Tap the four squares above the dock to open one app or the group.</p><p>The default group is Safari, Notes and Calculator. You can assign a fourth slot. Zetsu, iOS and each app determine which windows can stay open together. Animations work independently of the launcher.</p></details>
 <details><summary>What should I know about the beta?</summary><p>The package targets a rootless jailbreak with iOS 15 or later, ElleKit and PreferenceLoader. The minimum version is a package requirement. Device compatibility and behavior on individual iOS releases remain unverified. This preview illustrates the effects in a browser.</p><p>Enable one effect at a time. To stop everything, switch off both <strong>Effects</strong> and <strong>Home Screen launcher</strong>. To uninstall, remove the package in your package manager and respring.</p></details>
-<details><summary>Package details and checksum</summary><p>com.azadx.motion · 2.0.0~beta1 · iphoneos-arm64<br>89,368 bytes · Repository metadata has no OpenPGP signature.</p><strong>Package SHA-256</strong><code>e9fea7eb62236a0fa5bf29255a9638293292819b4b09dd8039080e59c3c364e7</code></details>
+<details><summary>Package details and checksum</summary><p>com.azadx.motion · 2.1.0~beta1 · iphoneos-arm64<br>101,308 bytes · Repository metadata has no OpenPGP signature.</p><strong>Package SHA-256</strong><code>7152e8cbc10d6e4f9f55cf37fe5d02d4cec1c5177ff59a574c3988d659298c54</code></details>
 <details id="share" hidden><summary>Share this release</summary><textarea readonly id="post" rows="10" aria-label="Release post"></textarea><button class="button" id="copyPost">Copy release post</button><p id="postStatus" role="status"></p></details>
 </section>
 <footer><span>AZADX Motion by Azad</span><a href="./Packages">Package index</a></footer>
 </main>
-<script src="./motion.js"></script>
+<script src="./motion.js?v=2.1b1"></script>
 </body>
 </html>

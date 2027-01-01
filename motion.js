@@ -10,10 +10,10 @@
     get('zebra').href = 'zbra://sources/add/' + src;
     get('share').hidden=false;
     get('post').value=[
-      'AZADX Motion 2.0 beta 1 · Rootless jailbreak',
-      'Pick from 10 Home Screen transitions, including Cube, Helix and Tunnel, or cycle through them on every swipe. Add an unlock ripple, spring zoom, bouncing notifications and a Control Center cascade. Tune speed, bounce and intensity in Settings.',
+      'AZADX Motion 2.1 beta 1 · Rootless jailbreak',
+      'Pick from 11 Home Screen transitions, including Snake, Cube and Helix, or cycle through them on every swipe. Add an unlock ripple, spring zoom, bouncing notifications and a Control Center cascade. Tune speed, bounce and intensity in Settings.',
       'The optional launcher can ask Zetsu 1.6.6+ in Window mode to open up to four apps. The number that stay visible varies by device and app.',
-      'Built for Dopamine with ElleKit and PreferenceLoader. Beta, untested on physical devices.',
+      'Built for Dopamine with ElleKit and PreferenceLoader. Device compatibility is unverified. A respring issue has been reported in this beta.',
       'Preview and add the source in Sileo or Zebra\n'+src
     ].join('\n\n');
     get('copyPost').onclick=async()=>{
@@ -75,17 +75,59 @@
   }
   let progress=0,part=0,sign=1,frame=0,auto=0,drag=null;
   const clamp=v=>Math.min(1,Math.max(0,v));
+  const trail=get('trail'), ctx=trail.getContext('2d'), isSnake=()=>select.value==='Snake';
+  const ease=v=>{const t=clamp(v);return t*t*(3-2*t)};
+  // Sample icons from the same two sheets used by the full-page effects.
+  const icons=[22,0,30,3,2,5,6,4,1,9,31,7,10,19,20,17,15,11,8,12,14,28,16,13,
+    27,21,35,25,34,29,26,24,33,32,23,18,30,8,10,1,7,2,14,4,22,19,5,6].map(id=>{
+    const index=id<16?id:id-16;
+    const x=60+98*(index%4),y=(id<16?322:110)+110*Math.floor(index/4);
+    return [sheets[id<16?0:1],2*(x-36),2*(y-36)];
+  });
+  // Follow the tweak's alternating path over a four-column, six-row grid.
+  function snakePose(index,travel){
+    const row=Math.floor(index/4),col=index%4;
+    const u=row*4+(row%2?3-col:col)+travel*24;
+    let x,y,k=1,turn=0;
+    if(u<0||u>23){
+      const t=clamp(u<0?-u:u-23);
+      x=60-98*t;y=u<0?107:652;k=1-ease(t);
+    }else{
+      const i=Math.floor(u),r=Math.floor(i/4),c=i%4,dir=r%2?-1:1,f=u-i;
+      x=60+98*(dir===1?c:3-c);y=107+109*r;
+      if(c<3)x+=dir*f*98;
+      else if(r<5){
+        y+=109*f;
+        turn=16*f*f*(1-f)*(1-f);
+        x+=dir*.9*turn*98*.098;
+      }
+    }
+    const a=Math.abs(travel);
+    return [x,y,k*(1-.9*(.064*ease(Math.min(a,1-a)*24*1.8)+.088*turn))];
+  }
+  function drawSnake(p,direction){
+    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,414,896);
+    icons.forEach(([img,sx,sy],i)=>{
+      const [x,y,k]=snakePose(i%24,(p-Math.floor(i/24))*direction);
+      if(k>.001)ctx.drawImage(img,sx,sy,144,144,x-36*k,y-36*k,72*k,72*k);
+    });
+  }
   function draw(value){
     progress=clamp(value);
+    const snake=!!(isSnake() && ctx && sheets.every(s=>s.complete && s.naturalWidth));
+    trail.hidden=!snake;
+    if(snake)drawSnake(progress,sign);
     const width=screen.clientWidth;
     sheets.forEach((layer,i)=>{
+      layer.hidden=snake;
       const p=(i-progress)*sign;
-      const [x,y,z,rx,ry,rz,k,e]=pose(p,select.selectedIndex);
+      dots[i].style.opacity=String(1-.6*Math.abs(p));
+      if(snake)return;
+      const [x,y,z,rx,ry,rz,k,e]=pose(p,select.selectedIndex-1);
       layer.style.transform='perspective('+(e*width)+'px) translate3d('+(x*width)+'px,'+(y*width)+'px,'+(z*width)+'px) rotateX('+rx+'rad) rotateY('+ry+'rad) rotateZ('+rz+'rad) scale('+k+')';
       // Hide the edge-on neighbor at either resting point.
       layer.style.opacity=String(clamp((1-Math.abs(p))*8));
       layer.style.zIndex=String(Math.round((1-Math.abs(p))*100));
-      dots[i].style.opacity=String(1-.6*Math.abs(p));
     });
   }
   function stop(){cancelAnimationFrame(frame);clearTimeout(auto);}
@@ -101,8 +143,8 @@
     frame=requestAnimationFrame(tick);
   }
   function replay(){
-    stop(); drag=null; sign=part===0?1:-1;
-    draw(part); animate(1-part,1200);
+    stop(); drag=null; sign=(isSnake()||part===0)?1:-1;
+    draw(part); animate(1-part,isSnake()?2900:1200);
   }
   function change(n){
     select.selectedIndex=(select.selectedIndex+n+select.length)%select.length;
@@ -129,11 +171,12 @@
     if(!drag||e.pointerId!==drag.id)return;
     const dx=Math.abs(e.clientX-drag.x);drag=null;
     if(dx<5)replay();
-    else animate(dx/screen.clientWidth>.2?1-part:part,340);
+    else animate(dx/screen.clientWidth>.2?1-part:part,isSnake()?850:340);
   };
   screen.onpointercancel=()=>{drag=null;draw(part)};
   window.addEventListener('resize',()=>draw(progress));
   function reset(){stop();part=0;sign=1;draw(0)}
+  sheets.forEach(img=>img.addEventListener('load',()=>draw(progress)));
   reduce.addEventListener('change',reset);
   reset();
   // One demonstration on entering the viewport. Further motion is user controlled.

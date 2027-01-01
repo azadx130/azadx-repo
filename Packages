@@ -1,6 +1,6 @@
 Package: com.azadx.motion
 Name: AZADX Motion
-Version: 2.0.0~beta1
+Version: 2.1.0~beta1
 Architecture: iphoneos-arm64
 Section: Tweaks
 Priority: optional
@@ -9,14 +9,14 @@ Author: Azad
 Depends: firmware (>= 15.0), ellekit, preferenceloader
 Suggests: jp.dcsyhi.zetsu (>= 1.6.6)
 Description: Home Screen transitions and an optional Zetsu group launcher.
- Choose ten swipe styles or cycle through them. Set up to four application
+ Choose from 11 swipe styles including Snake. Request up to four app
  windows via the separate Zetsu tweak. Includes unlock, zoom, banner and
  Control Center effects. Configure in Settings after respringing.
-Installed-Size: 544
-Filename: AZADX-Motion-2.0-beta1-rootless.deb
-Size: 89368
-MD5sum: 259d743620843bb60266a9f7ae782895
-SHA1: f83174588e0d79fd37c6d6cbe0111a829fc2e0d0
-SHA256: e9fea7eb62236a0fa5bf29255a9638293292819b4b09dd8039080e59c3c364e7
-SHA512: 1d6ee5f555b64bbb2cb2a78098cb6882fdf69b5dc9b8fe0dc57929d4f5052a815cc555c241fbbd5c2ad3c4f5d8d0988f92229fd179e50e8e56915b1e6285606b
+Installed-Size: 560
+Filename: AZADX-Motion-2.1-beta1-rootless.deb
+Size: 101308
+MD5sum: 87656b54eb834bea317c60423cd7918f
+SHA1: dc6f9dab11107ef154305093ee3180ab61c3d45a
+SHA256: 7152e8cbc10d6e4f9f55cf37fe5d02d4cec1c5177ff59a574c3988d659298c54
+SHA512: d10ff20b3586b5323c3d67276e08dc32e4a393c7440a4c9d40af0e5416750308fdbd1e6e796356e93f1f1ceed109996183f7d8de5070e977a1f9426a295be6e4
 
