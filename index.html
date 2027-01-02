@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
-<title>AZADX Motion 2.1 · Snake and 10 more swipe styles</title>
-<meta name="description" content="Try Snake and ten more Home Screen swipe styles. Add AZADX Motion to Sileo or Zebra on a rootless jailbroken iPhone. Includes an optional Zetsu window launcher.">
+<title>AZADX Motion 2.2 · Umbrella with 3D rain</title>
+<meta name="description" content="Try Umbrella with 3D rain on your Home Screen and Lock Screen. Add AZADX Motion to Sileo or Zebra on a rootless jailbroken iPhone. Includes an optional Zetsu window launcher.">
 <link rel="icon" href="./CydiaIcon@3x.png">
 <link rel="apple-touch-icon" href="./CydiaIcon@3x.png">
 <style>
@@ -103,19 +103,25 @@ h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19p
 }
 @media(max-width:365px){.button{font-size:14px}.button svg{width:16px}.brand span{display:none}.direct{font-size:14px}.actions{gap:7px}.copy>p{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.button{transition:none}.button:hover{transform:none}}
+.modes{display:flex;padding:4px;background:#0e1726;border:1px solid var(--line);border-radius:42px;gap:2px;margin-bottom:20px}
+.modes button{min-height:38px;font-size:14px;line-height:1.2;padding:0 16px;color:#bfcee3;border-radius:32px}
+.modes button[aria-pressed="true"]{background:#1d374a;color:#97eaff;box-shadow:inset 0 0 0 1px #73f0ff33}
+.screen.locked .stage{inset:0}.screen.locked #trail{height:100%;top:0}.screen.locked .dots{display:none}
+#rainHint{font-size:14px;color:var(--low);text-align:center;max-width:290px;margin:0}
+@media(max-width:365px){.modes button{padding:0 11px}.controls select{width:112px}.controls{gap:1px}}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="brand"><img width="36" height="36" src="./CydiaIcon@3x.png" alt="">AZADX <span>Repo</span></div>
-<a class="direct" download href="./AZADX-Motion-2.1-beta1-rootless.deb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .deb</a>
+<a class="direct" download href="./AZADX-Motion-2.2-beta2-rootless.deb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download .deb</a>
 </header>
 <section class="hero" aria-label="Install AZADX Motion">
 <div class="copy">
-<div class="overline">2.1 beta 1 <span>·</span> <span>Rootless jailbreak</span></div>
+<div class="overline">2.2 beta 2 <span>·</span> <span>Rootless jailbreak</span></div>
 <h1>AZADX <em>Motion</em></h1>
-<p>Try Snake. Icons wind across your Home Screen row by row. Reverse your swipe and they retrace their steps.</p>
+<p>Swipe to spin your icons around a glass umbrella in 3D rain. Tap the moon on your Lock Screen to open it there, too.</p>
 <div class="actions" id="links" hidden>
 <a id="sileo" class="button primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 10h13M10 3.5v13"/></svg>Add to Sileo</a>
 <a id="zebra" class="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 10h13M10 3.5v13"/></svg>Add to Zebra</a>
@@ -134,6 +140,10 @@ h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19p
 <path id="low" d="M-20 475C212 559 241 296 486 357S760 546 931 372"/>
 </defs>
 <g stroke="url(#a)"><g filter="url(#glow)" opacity=".45" stroke-width="7"><use href="#line"/><use href="#low"/></g><use href="#line" opacity=".7"/><use href="#low" opacity=".6"/><g id="traces" stroke-width=".6"></g></g></svg>
+<div class="modes" id="modes" hidden role="group" aria-label="Try Umbrella">
+<button id="homeDemo" aria-pressed="true">Home Screen</button>
+<button id="lockDemo" aria-pressed="false">Lock Screen</button>
+</div>
 <div class="phone">
 <div class="screen" id="screen" aria-label="Home Screen animation demo. Select a style below, then swipe or tap the preview." role="img">
 <div class="stage"><img class="sheet" alt="" src="./first.webp" draggable="false"><img class="sheet" alt="" src="./second.webp" draggable="false"><canvas id="trail" width="828" height="1792" hidden></canvas></div>
@@ -141,34 +151,37 @@ h3{margin:10px 0 6px}.faq{padding-bottom:32px}summary{font-size:17px;padding:19p
 </div></div>
 <div class="controls">
 <button id="prev" aria-label="Previous effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-<div class="selectWrap"><select id="effect" aria-label="Preview swipe style"><option selected>Snake</option><option>Cube</option><option>Inside Cube</option><option>Carousel</option><option>Cover Flow</option><option>Fan</option><option>Barrel Roll</option><option>Wave</option><option>Helix</option><option>Tunnel</option><option>Flip</option></select><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 5 5 5 5-5"/></svg></div>
+<div class="selectWrap"><select id="effect" aria-label="Preview swipe style"><option selected>Umbrella</option><option>Snake</option><option>Cube</option><option>Inside Cube</option><option>Carousel</option><option>Cover Flow</option><option>Fan</option><option>Barrel Roll</option><option>Wave</option><option>Helix</option><option>Tunnel</option><option>Flip</option></select><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 5 5 5 5-5"/></svg></div>
 <button id="next" aria-label="Next effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
 <button id="replay" aria-label="Replay effect"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a8.1 8.1 0 1 1 .8 6M4 4v6h6"/></svg></button>
 </div>
-<figcaption>Interactive preview · Swipe or tap the phone</figcaption>
+<figcaption id="rainHint" aria-live="polite">Swipe or tap the phone to try Umbrella</figcaption>
 </figure>
 </section>
 <section class="info">
 <h2>What moves</h2>
 <div class="grid">
-<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m14 2 11 6v12l-11 6-11-6V8zM3 8l11 6 11-6M14 14v12M8 5l12 6"/></svg><h3>11 swipe styles</h3>
-<p>Choose Snake, Cube, Inside Cube, Carousel, Cover Flow, Fan, Barrel Roll, Wave, Helix, Tunnel or Flip. Turn on Cycle on swipe to rotate through all eleven.</p></article>
-<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15h5l4-12 5 22 4-14 2 4h4"/></svg><h3>Four system effects</h3>
-<p>Icons ripple into place after unlock. App transitions get a spring zoom, banners bounce and Control Center tiles cascade. Tune speed, bounce and intensity.</p></article>
+<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m14 2 11 6v12l-11 6-11-6V8zM3 8l11 6 11-6M14 14v12M8 5l12 6"/></svg><h3>12 swipe styles</h3>
+<p>Choose Umbrella, Snake, Cube, Inside Cube, Carousel, Cover Flow, Fan, Barrel Roll, Wave, Helix, Tunnel or Flip. Turn on Cycle on swipe to rotate through all twelve.</p></article>
+<article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15h5l4-12 5 22 4-14 2 4h4"/></svg><h3>Lock Screen moon</h3>
+<p>Tap the moon to open Umbrella. Drag a symbol to spin it. Nearby drops move faster, and small ripples spread across the glass. Your notifications stay private.</p></article>
 <article><svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"/><rect x="16" y="3" width="9" height="9" rx="2"/><rect x="3" y="16" width="9" height="9" rx="2"/><rect x="16" y="16" width="9" height="9" rx="2"/></svg><h3>Window groups</h3>
 <p>Tap the grid above the dock to ask <a href="https://chariz.com/get/zetsu">Zetsu</a> to open up to four apps. This optional launcher needs Zetsu 1.6.6+ in Window mode. Actual window count varies.</p></article>
 </div>
 </section>
 <section class="faq" aria-label="Setup and package details">
-<details id="setup" open><summary>How do I get Snake?</summary><p>Tap <strong>Add to Sileo</strong> or <strong>Add to Zebra</strong> and confirm the source. If you already have the source, just refresh it. Search for <strong>AZADX Motion</strong>, review the dependencies, install or upgrade to <strong>2.1 beta 1</strong> and respring. If you installed the 2.1 beta 1 test build, you already have this version.</p><p>Open <strong>AZADX Motion</strong> in Settings and tap <strong>Preview Snake</strong> to try the sample grid. For your Home Screen, enable <strong>Effects</strong> and <strong>Home Screen</strong>, then select <strong>Swipe style → Snake</strong>. Try swiping between two pages of app icons. Reduce Motion pauses live effects.</p></details>
-<details><summary>What if the respring button does nothing?</summary><p>This issue was reported during beta testing. Check that installation finished without errors and that your jailbreak is active. Save any open work before restarting SpringBoard from your jailbreak app if that option is available.</p><p>In AZADX Motion settings, look for <strong>Loaded in SpringBoard</strong>. The sample grid can work even when the Home Screen effect hasn’t loaded.</p></details>
+<details id="setup" open><summary>How do I get Umbrella with 3D rain?</summary><p>Tap <strong>Add to Sileo</strong> or <strong>Add to Zebra</strong> and confirm the source. If you already have the source, refresh it. Install or upgrade <strong>AZADX Motion</strong> to <strong>2.2 beta 2</strong> and respring. This update keeps your existing swipe style.</p>
+<p>Open <strong>Settings → AZADX Motion</strong>. Tap <strong>Preview Umbrella</strong> to try it with sample messages. Enable <strong>Effects</strong> and <strong>Home Screen</strong>, then choose <strong>Swipe style → Umbrella</strong>. Try swiping slowly between two regular icon pages.</p>
+<p>For the moon, enable <strong>Lock Screen umbrella</strong> separately. In portrait, tap the moon or drag it up, then drag a symbol sideways. The live symbols are decorative. The scene closes after ten seconds of inactivity. Reduce Motion pauses live effects.</p></details>
+<details><summary>What if the respring button does nothing?</summary><p>This issue was reported during beta testing. Check that installation finished without errors and that your jailbreak is active. Save any open work before restarting SpringBoard from your jailbreak app if that option is available.</p><p>In AZADX Motion settings, look for <strong>Loaded in SpringBoard • 2.2 beta 2</strong>. The preview can work even when the Home Screen effect hasn’t loaded.</p></details>
 <details><summary>How do I open a group of apps?</summary><p>Install <a href="https://chariz.com/get/zetsu">Zetsu</a> separately and try one app in Window mode first. In <strong>Settings → AZADX Motion → Window group</strong>, enable <strong>Home Screen launcher</strong> and choose installed apps. Tap the four squares above the dock to open one app or the group.</p><p>The default group is Safari, Notes and Calculator. You can assign a fourth slot. Zetsu, iOS and each app determine which windows can stay open together. Animations work independently of the launcher.</p></details>
 <details><summary>What should I know about the beta?</summary><p>The package targets a rootless jailbreak with iOS 15 or later, ElleKit and PreferenceLoader. The minimum version is a package requirement. Device compatibility and behavior on individual iOS releases remain unverified. This preview illustrates the effects in a browser.</p><p>Enable one effect at a time. To stop everything, switch off both <strong>Effects</strong> and <strong>Home Screen launcher</strong>. To uninstall, remove the package in your package manager and respring.</p></details>
-<details><summary>Package details and checksum</summary><p>com.azadx.motion · 2.1.0~beta1 · iphoneos-arm64<br>101,308 bytes · Repository metadata has no OpenPGP signature.</p><strong>Package SHA-256</strong><code>7152e8cbc10d6e4f9f55cf37fe5d02d4cec1c5177ff59a574c3988d659298c54</code></details>
+<details><summary>Package details and checksum</summary><p>com.azadx.motion · 2.2.0~beta2 · iphoneos-arm64<br>1,451,384 bytes · Repository metadata has no OpenPGP signature.</p><strong>Package SHA-256</strong><code>f0ab27f6d046fb8239bb101b92c667819b3511ad72ec0aec23797b47d51d5565</code></details>
 <details id="share" hidden><summary>Share this release</summary><textarea readonly id="post" rows="10" aria-label="Release post"></textarea><button class="button" id="copyPost">Copy release post</button><p id="postStatus" role="status"></p></details>
 </section>
 <footer><span>AZADX Motion by Azad</span><a href="./Packages">Package index</a></footer>
 </main>
-<script src="./motion.js?v=2.1b1"></script>
+<script src="./particles.js?v=22b2"></script>
+<script src="./motion.js?v=22b2"></script>
 </body>
 </html>

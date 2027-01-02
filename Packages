@@ -1,6 +1,6 @@
 Package: com.azadx.motion
 Name: AZADX Motion
-Version: 2.1.0~beta1
+Version: 2.2.0~beta2
 Architecture: iphoneos-arm64
 Section: Tweaks
 Priority: optional
@@ -8,15 +8,17 @@ Maintainer: AZADX
 Author: Azad
 Depends: firmware (>= 15.0), ellekit, preferenceloader
 Suggests: jp.dcsyhi.zetsu (>= 1.6.6)
-Description: Home Screen transitions and an optional Zetsu group launcher.
- Choose from 11 swipe styles including Snake. Request up to four app
- windows via the separate Zetsu tweak. Includes unlock, zoom, banner and
+Description: Umbrella with 3D rain on the Home Screen and Lock Screen.
+ Choose Umbrella to spin icons under glass in 3D rain, or try 11 other
+ swipe styles including Snake. The Lock Screen moon is optional.
+ Preview it in Settings. Request up to four app windows via the separate
+ Zetsu tweak. Includes unlock, zoom, banner and
  Control Center effects. Configure in Settings after respringing.
-Installed-Size: 560
-Filename: AZADX-Motion-2.1-beta1-rootless.deb
-Size: 101308
-MD5sum: 87656b54eb834bea317c60423cd7918f
-SHA1: dc6f9dab11107ef154305093ee3180ab61c3d45a
-SHA256: 7152e8cbc10d6e4f9f55cf37fe5d02d4cec1c5177ff59a574c3988d659298c54
-SHA512: d10ff20b3586b5323c3d67276e08dc32e4a393c7440a4c9d40af0e5416750308fdbd1e6e796356e93f1f1ceed109996183f7d8de5070e977a1f9426a295be6e4
+Installed-Size: 1988
+Filename: AZADX-Motion-2.2-beta2-rootless.deb
+Size: 1451384
+MD5sum: 7e7a3ac41d59163f8ff09647e988a2bd
+SHA1: 14331e9bcdba5a114757af54cba0adcefa293b1f
+SHA256: f0ab27f6d046fb8239bb101b92c667819b3511ad72ec0aec23797b47d51d5565
+SHA512: b8144e1c300874886e2255d9c87c80fc6d54d2df2afd2bff7840c4be6acafa8289e34ad8a752100774a1a13514b89dcc503b248ca2f84ab21cc4bb5b0b50d969
 
