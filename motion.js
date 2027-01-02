@@ -10,8 +10,9 @@
     get('zebra').href = 'zbra://sources/add/' + src;
     get('share').hidden=false;
     get('post').value=[
-      'AZADX Motion 2.2 beta 2 · Rootless jailbreak',
-      'Try Umbrella with 3D rain, one of 12 Home Screen styles. Enable the optional Lock Screen moon and spin the symbols with a sideways drag. They never read your notifications. Add an unlock ripple, spring zoom, bouncing notifications and a Control Center cascade. Tune speed, bounce and intensity in Settings.',
+      'AZADX Motion 2.2 Themes Test 1 · Rootless jailbreak',
+      '15 new 3D swipe themes join the original 12 styles. Try Galaxy Orbit, DNA Helix, Sakura Wind and more on a 20 or 24 icon grid. Open Settings → AZADX Motion → Test 3D themes, then choose Swipe style → 3D themes to use one on your Home Screen.',
+      'Try all 15 themes in your browser '+src+'themes.html',
       'The optional launcher can ask Zetsu 1.6.6+ in Window mode to open up to four apps. The number that stay visible varies by device and app.',
       'Built for Dopamine with ElleKit and PreferenceLoader. Device compatibility is unverified. A respring issue has been reported in this beta.',
       'Preview and add the source in Sileo or Zebra\n'+src
